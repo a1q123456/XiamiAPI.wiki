@@ -1,3 +1,5 @@
+# APIs
+## IXiamiAPI
 ```C++
         virtual HRESULT XiamiLogin(
                 const char *email,                     // [in] email
@@ -88,10 +90,23 @@
                 IGenericArray ** out                // [out] array of rank info, type `IXiamiRankInfo`
         ) = 0;
 
-        virtual ~IXiamiAPI() = 0;
-
         virtual HRESULT GetFileContentFromUrl(
                 const char *url,                   // [in] file url
                 IStr **out                         // [out] file content
         ) = 0;
+        virtual void Release() = 0; // release object
+```
+
+# Data structure
+## IGenericArray
+```C++
+        virtual IUnknown * get_element(unsigned long index) = 0; // use dynamic_cast to cast to real type
+        virtual unsigned long length() = 0; // get object count
+        virtual void Release() = 0; // release object
+```
+## IStr
+```C++
+        virtual const char * c_str() = 0; // get c style string
+        virtual unsigned long length() = 0; // get str length
+        virtual void Release() = 0; // release object
 ```
