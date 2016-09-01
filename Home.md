@@ -97,7 +97,7 @@ virtual HRESULT GetFileContentFromUrl(
 virtual void Release() = 0; // release object
 ```
 
-# Data structure
+# Data structures
 ## IGenericArray
 ```C++
 virtual IUnknown * get_element(unsigned long index) = 0; // use dynamic_cast to cast to real type
@@ -110,3 +110,4 @@ virtual const char * c_str() = 0; // get c style string
 virtual unsigned long length() = 0; // get str length
 virtual void Release() = 0; // release object
 ```
+
