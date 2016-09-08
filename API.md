@@ -100,14 +100,21 @@ virtual void Release() = 0; // release object
 # Data structures
 ## IGenericArray
 ```C++
-virtual IUnknown * get_element(unsigned long index) = 0; // use dynamic_cast to cast to real type
-virtual unsigned long length() = 0; // get object count
-virtual void Release() = 0; // release object
+virtual IUnknown * get_element(unsigned long index) = 0;
+virtual unsigned long length() = 0;
+constexpr static const char *IID()
+{
+    return "488d7f3e-4c59-4612-a7cd-bc5f364670fe";
+}
+virtual RIID ElementIID() = 0;
 ```
 ## IStr
 ```C++
-virtual const char * c_str() = 0; // get c style string
-virtual unsigned long length() = 0; // get str length
-virtual void Release() = 0; // release object
+virtual const char * c_str() = 0;
+virtual unsigned long length() = 0;
+constexpr static const char *IID()
+{
+    return "b01db63e-6577-4e1d-a001-90572a631c1a";
+}
 ```
 
